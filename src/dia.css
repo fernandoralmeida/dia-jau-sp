@@ -1,0 +1,59 @@
+/* Tamanho do cartão = tamanho da imagem original (210 x 148 mm). Verso usa o mesmo tamanho. */
+:root{--verde:#008542;--laranja:#ff6700;--azul:#19458C;--ciano:#087EB4;--gray: #D7D7D7;}
+.nav nav a.on{color:#fff}
+#cards{padding:76px 16px 40px;overflow-x:auto}
+.card{position:relative;width:210mm;height:148mm;margin:0 auto 22px;overflow:hidden;box-shadow:0 2px 14px rgba(0,0,0,.3);font-family:"Montserrat","Segoe UI",Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.card input{font:inherit;color:inherit;border:0;background:transparent;outline:none;min-width:0;text-transform:uppercase}
+.card input:focus{background:#fff8c5}
+
+/* ---------- FRENTE ---------- */
+.front{background:var(--azul)}
+.band{position:absolute;left:8.4mm;right:8.4mm;top:7.3mm;height:21mm;background:#fff;display:flex;justify-content:center;align-items:center}
+.band img{height:15.5mm}
+.bar{position:absolute;top:13.4mm;width:28mm;height:8.6mm;background:var(--gray)}
+.bar.l{left:0}.bar.r{right:0}
+.front h1{position:absolute;left:0;right:0;top:28.2mm;height:13.9mm;margin:0;display:flex;align-items:center;justify-content:center;color:#fff;font-size:5.1mm;font-style:normal;letter-spacing:.1mm}
+
+.body{position:absolute;left:8.4mm;right:8.4mm;top:42.1mm;height:84.2mm;background:#fff;padding:2.4mm 9.5mm 0 3.4mm;display:grid;grid-template-columns:1fr 53.5mm;grid-template-rows:repeat(9,7.5mm);column-gap:0}
+.r{display:flex;align-items:center;gap:2mm;min-width:0;font-size:3.8mm;font-weight:500;;white-space:nowrap}
+.r b{flex:none}
+.r input{flex:1;font-size:4mm;font-weight:700;border-bottom:.2mm dotted #bbb}
+.r input.sm{font-size:3.2mm}
+.r.two input:first-of-type{flex:0 0 38mm}
+.r.two b:last-of-type{margin-left:6mm}
+.valid{position:relative;align-self:start;margin:4mm 0 0;height:10.2mm;border:.3mm solid #000;border-radius:2.4mm;padding:0 3mm;display:flex;align-items:center;justify-content:center;gap:0;min-width:0}
+.valid legend{margin-left:-1mm;padding:0 .8mm;font-size:3.8mm;font-weight:500;line-height:1}
+.valid input{width:9mm;text-align:center;font-size:4.4mm;font-weight:700;color:#e8211c}
+.valid input.y{width:13mm}
+.valid span{font-size:5.5mm;font-weight:300}
+.qr{align-self:end;justify-self:start;height:23.9mm;width:23.9mm;margin-bottom:-1mm}
+.note{position:absolute;left:0;right:0;bottom:2.6mm;margin:0;text-align:center;font-size:3.1mm;font-weight:700;text-decoration:underline;text-underline-offset:.5mm}
+
+.front footer{position:absolute;left:0;right:0;top:126.3mm;bottom:0;display:flex;align-items:center;justify-content:space-between;padding:0 8mm 0 7.5mm;color:#fff}
+.front footer img{height:10mm}
+.front footer img:last-child{height:10.4mm}
+.front footer p{margin:0;text-align:center;font-size:3.5mm;font-weight:600;line-height:1.35}
+
+/* ---------- VERSO ---------- */
+.back{background:#fff;padding:7mm 9mm;display:flex;flex-direction:column;font-family:Arial,Helvetica,sans-serif;gap:5mm}
+.back header{display:grid;grid-template-columns:36mm 1fr 44mm;align-items:center;gap:8mm;height:27mm;flex:none}
+.dec{border:.3mm solid #000;height:27mm;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5mm;font-size:2.6mm}
+.dec img{width:17mm;height:17mm}
+.back h2{margin:0;border:.3mm solid #000;height:9mm;display:flex;align-items:center;justify-content:center;color:#e8211c;font-size:5.6mm}
+.back .logo{width:44mm;justify-self:end}
+.cols{margin-top:3.5mm;column-count:3;column-gap:5mm;flex:1;font-size:2.35mm;line-height:1.22;text-align:justify;overflow:hidden}
+.cols p{margin:0 0 .8mm}
+.proib{flex:none;width:96mm;margin:2mm auto 0;padding:1.6mm 0;border:.3mm solid #000;text-align:center;font-size:2.9mm;font-weight:700}
+
+/* ---------- impressão: A4 retrato, frente na pág. 1 e verso na pág. 2 ---------- */
+/* Cada lado ocupa a largura total da folha (210 mm) no topo, proporção 210x148 mantida. */
+@page{size:A4 portrait;margin:0}
+@media print{
+  html,body{width:210mm;background:#fff}
+  #cards{padding:0;overflow:visible}
+  .card{margin:0;box-shadow:none;width:210mm;height:148mm;break-after:page;page-break-after:always;break-inside:avoid}
+  .card:last-child{break-after:auto;page-break-after:auto}
+  .card input:focus{background:transparent}
+  .r input{border-bottom-color:transparent}
+}
+@media (max-width:900px){.nav nav{display:none}}

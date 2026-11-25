@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>D.I.A. - Documento de Identificação do Ambulante</title>
+    <style>
+        /* Reset básico */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background-color: #f0f0f0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+            color: #333;
+            font-size: 24px;
+        }
+
+        /* Container principal para as duas faces */
+        .documento-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        /* Estilo base para ambas as faces */
+        .face-dia {
+            width: 600px;
+            height: 380px;
+            background-color: #ffffff;
+            border: 2px solid #000000;
+            border-radius: 8px;
+            padding: 15px;
+            position: relative;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* ========== FRENTE ========== */
+        .frente {
+            justify-content: space-between;
+        }
+
+        /* Cabeçalho da frente */
+        .frente .cabecalho {
+            text-align: center;
+            border-bottom: 2px solid #000;
+            padding-bottom: 5px;
+            margin-bottom: 8px;
+        }
+
+        .frente .cabecalho h2 {
+            font-size: 14px;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin: 0;
+        }
+
+        .frente .cabecalho .subtitulo {
+            font-size: 10px;
+            font-weight: normal;
+            margin: 2px 0 0 0;
+        }
+
+        /* Grid de dados da frente */
+        .grid-dados {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px 10px;
+            flex: 1;
+            font-size: 10px;
+        }
+
+        /* Grupos de campos */
+        .campo-grupo {
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #ccc;
+            border-radius: 3px;
+            padding: 2px 5px;
+            background-color: #fafafa;
+        }
+
+        .campo-grupo label {
+            font-size: 7px;
+            font-weight: bold;
+            text-transform: uppercase;
+            color: #555;
+            margin-bottom: 1px;
+        }
+
+        .campo-grupo .valor {
+            font-size: 11px;
+            font-weight: bold;
+            color: #000;
+            min-height: 16px;
+            border-bottom: 1px dotted #aaa;
+        }
+
+        /* Célula que ocupa duas colunas */
+        .campo-full {
+            grid-column: span 2;
+        }
+
+        /* Área do QR Code */
+        .qr-area {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border: 1px solid #000;
+            border-radius: 3px;
+            width: 70px;
+            height: 70px;
+            position: absolute;
+            bottom: 50px;
+            right: 15px;
+            background-color: #fff;
+            padding: 3px;
+        }
+
+        /* Representação visual do QR Code (simulada com CSS) */
+        .qr-simulado {
+            width: 100%;
+            height: 100%;
+            background-image:
+                repeating-linear-gradient(45deg, #000 0px, #000 4px, #fff 4px, #fff 8px),
+                repeating-linear-gradient(-45deg, #000 0px, #000 4px, #fff 4px, #fff 8px);
+            background-blend-mode: multiply;
+            opacity: 0.8;
+            border: 2px solid #000;
+        }
+
+        /* Rodapé da frente */
+        .frente .rodape {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 2px solid #000;
+            padding-top: 5px;
+            margin-top: 5px;
+        }
+
+        .frente .rodape .instrucao {
+            font-size: 7px;
+            font-weight: bold;
+            color: #c00;
+            text-transform: uppercase;
+            max-width: 60%;
+        }
+
+        .frente .rodape .logos {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        /* Logotipo Sedempi (simulado) */
+        .logo-sedempi {
+            background-color: #008000;
+            color: #fff;
+            font-weight: bold;
+            font-size: 16px;
+            padding: 2px 8px;
+            border-radius: 4px;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo-sedempi span {
+            color: #fff;
+        }
+
+        .logo-sedempi .seta {
+            color: #fff;
+            font-size: 18px;
+            margin: 0 2px;
+        }
+
+        /* Logotipo Jahu (simulado) */
+        .logo-jahu {
+            background-color: #008000;
+            color: #fff;
+            font-weight: bold;
+            font-size: 14px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .logo-jahu .aviao {
+            font-size: 16px;
+        }
+
+        /* Endereço no rodapé */
+        .endereco-rodape {
+            position: absolute;
+            bottom: 5px;
+            left: 15px;
+            font-size: 7px;
+            color: #333;
+            line-height: 1.2;
+            max-width: 80%;
+        }
+
+        /* ========== VERSO ========== */
+        .verso {
+            justify-content: flex-start;
+            overflow-y: auto;
+            font-size: 9px;
+            line-height: 1.3;
+        }
+
+        .verso .titulo-verso {
+            text-align: center;
+            font-weight: bold;
+            font-size: 11px;
+            text-transform: uppercase;
+            border-bottom: 2px solid #000;
+            padding-bottom: 3px;
+            margin-bottom: 5px;
+        }
+
+        .verso .conteudo-verso {
+            flex: 1;
+            text-align: justify;
+            padding: 0 5px;
+            overflow-y: auto;
+        }
+
+        .verso .conteudo-verso p {
+            margin-bottom: 4px;
+        }
+
+        .verso .conteudo-verso .artigo {
+            font-weight: bold;
+            text-decoration: underline;
+        }
+
+        .verso .conteudo-verso ul {
+            list-style-type: none;
+            padding-left: 10px;
+            margin-bottom: 4px;
+        }
+
+        .verso .conteudo-verso ul li {
+            margin-bottom: 2px;
+        }
+
+        .verso .conteudo-verso .alerta {
+            font-weight: bold;
+            color: #c00;
+            text-align: center;
+            margin-top: 5px;
+            font-size: 10px;
+            border: 1px solid #c00;
+            padding: 2px;
+        }
+
+        /* Ajuste para o verso ter o mesmo tamanho */
+        .verso .rodape-verso {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid #000;
+            padding-top: 3px;
+            margin-top: 3px;
+            font-size: 7px;
+        }
+
+        .verso .rodape-verso .logos {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        /* Responsividade */
+        @media (max-width: 650px) {
+            .face-dia {
+                width: 100%;
+                max-width: 600px;
+                height: auto;
+                min-height: 380px;
+            }
+
+            .qr-area {
+                bottom: 80px;
+                right: 10px;
+            }
+
+            .frente .rodape .logos {
+                flex-direction: column;
+                gap: 2px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>D.I.A. - Documento de Identificação do Ambulante</h1>
+
+    <div class="documento-container">
+        <!-- FRENTE DO DOCUMENTO -->
+        <div class="face-dia frente">
+            <div class="cabecalho">
+                <h2>DOCUMENTO DE IDENTIFICAÇÃO DE AMBULANTE - D.I.A.</h2>
+                <p class="subtitulo">Nº DA INSCRIÇÃO MUNICIPAL: _______________</p>
+            </div>
+
+            <div class="grid-dados">
+                <!-- Linha 1 -->
+                <div class="campo-grupo campo-full">
+                    <label>TITULAR</label>
+                    <div class="valor">_________________________________________</div>
+                </div>
+                <!-- Linha 2 -->
+                <div class="campo-grupo">
+                    <label>AUXILIAR</label>
+                    <div class="valor">_________________________</div>
+                </div>
+                <div class="campo-grupo">
+                    <label>RAMO DE ATIVIDADE</label>
+                    <div class="valor">_________________________</div>
+                </div>
+                <!-- Linha 3 -->
+                <div class="campo-grupo">
+                    <label>FORMA DE ATUAÇÃO</label>
+                    <div class="valor">_________________________</div>
+                </div>
+                <div class="campo-grupo">
+                    <label>VEÍCULO/MODELO</label>
+                    <div class="valor">_________________________</div>
+                </div>
+                <!-- Linha 4 -->
+                <div class="campo-grupo">
+                    <label>PLACA</label>
+                    <div class="valor">_________________________</div>
+                </div>
+                <div class="campo-grupo">
+                    <label>COR</label>
+                    <div class="valor">_________________________</div>
+                </div>
+                <!-- Linha 5 -->
+                <div class="campo-grupo">
+                    <label>PROCESSO</label>
+                    <div class="valor">_________________________</div>
+                </div>
+                <div class="campo-grupo">
+                    <label>EMISSÃO</label>
+                    <div class="valor">____/____/______</div>
+                </div>
+                <!-- Linha 6 -->
+                <div class="campo-grupo">
+                    <label>Nº.</label>
+                    <div class="valor">_________________________</div>
+                </div>
+                <div class="campo-grupo">
+                    <label>C.P.F.</label>
+                    <div class="valor">_________________________</div>
+                </div>
+                <!-- Linha 7 - CPF Auxiliar e Validade -->
+                <div class="campo-grupo">
+                    <label>C.P.F. (AUXILIAR)</label>
+                    <div class="valor">_________________________</div>
+                </div>
+                <div class="campo-grupo">
+                    <label>VALIDADE</label>
+                    <div class="valor">____/____/______</div>
+                </div>
+            </div>
+
+            <!-- Área do QR Code -->
+            <div class="qr-area">
+                <div class="qr-simulado"></div>
+            </div>
+
+            <!-- Rodapé com instruções e logos -->
+            <div class="frente .rodape" style="margin-top: auto;">
+                <div class="instrucao">
+                    OBRIGATÓRIO PLASTIFICAR - APRESENTAR D.I.A. EM CONJUNTO DE DOCUMENTO COM FOTO
+                </div>
+                <div class="logos">
+                    <div class="logo-sedempi">
+                        SED<span class="seta">➔</span>EMPI
+                    </div>
+                    <div class="logo-jahu">
+                        JAHU <span class="aviao">✈</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Endereço no rodapé absoluto -->
+            <div class="endereco-rodape">
+                Rua Treze de Maio, 347 | Centro - Jaú/SP<br>
+                Telefone: (14) 3626-8429 | WhatsApp: (14) 3626-8430<br>
+                sec.desecon@jau.sp.gov.br | www.jau.sp.gov.br
+            </div>
+        </div>
+
+        <!-- VERSO DO DOCUMENTO -->
+        <div class="face-dia verso">
+            <div class="titulo-verso">ATIVIDADES VEDADAS</div>
+            <div class="conteudo-verso">
+                <p><span class="artigo">Art. 21.</span> NÃO SERÁ CONCEDIDA AUTORIZAÇÃO PARA O EXERCÍCIO DO COMÉRCIO
+                    AMBULANTE DAS SEGUINTES ATIVIDADES EM VIAS E LOGRADOUROS PÚBLICOS:</p>
+                <ul>
+                    <li>I - PREPARO DE ALIMENTOS, COM EXCEÇÃO DA MANIPULAÇÃO DE PIPOCA, CENTRIFUGAÇÃO DE AÇÚCAR,
+                        CHURROS, CHURRASQUINHO, CACHORRO QUENTE OU REFEIÇÃO RÁPIDA FORNECIDA PARA CONSUMO IMEDIATO,
+                        ELABORADA COM CARNES, MASSAS OU SEUS DERIVADOS;</li>
+                    <li>II - PREPARO DE BEBIDAS OU XAROPES, ESSÊNCIAS E OUTROS PRODUTOS CORANTES OU AROMÁTICOS, PARA
+                        OBTENÇÃO DE REFRIGERANTES, SALVO QUANDO PERMITIDOS PELOS ÓRGÃOS DE FISCALIZAÇÃO SANITÁRIA;</li>
+                    <li>III - VENDA DE: a) REFRESCOS OU REFRIGERANTES SERVIDOS DE FORMA FRACIONADA; b) BEBIDAS
+                        ALCOÓLICAS SERVIDAS DE FORMA FRACIONADA; c) CIGARROS; d) MEDICAMENTOS; e) ÓCULOS DE GRAU; f)
+                        INSTRUMENTOS DE PRECISÃO; g) PRODUTOS INFLAMÁVEIS; h) FACAS E CANIVETES; i) RÉPLICAS DE ARMA DE
+                        FOGO EM TAMANHO NATURAL; j) TELEFONES CELULARES; k) VALE TRANSPORTES E PASSAGENS DE TRANSPORTE
+                        COLETIVO; l) ARTIGOS PIROTÉCNICOS; m) CARTÕES TELEFÔNICOS; n) PRODUTOS DE FABRICAÇÃO ESTRANGEIRA
+                        INTRODUZIDOS IRREGULARMENTE NO PAÍS; o) PRODUTOS COM MARCA DE TERCEIROS NÃO LICENCIADOS.</li>
+                </ul>
+                <p>§1º As exceções previstas no inciso I deste artigo devem ser desenvolvidas em equipamento aprovado
+                    pelo órgão competente, conforme estipulação em regulamento do poder executivo.</p>
+                <p>§2º As exceções previstas no inciso III deste artigo não se aplicam aos artesãos, desde que estes
+                    sejam autorizados pela secretaria de cultura e turismo.</p>
+
+                <p><span class="artigo">Art. 22.</span> No centro do Município de Jahu são permitidas apenas as
+                    seguintes atividades de comércio ambulante ou prestação de serviços ambulantes:</p>
+                <ul>
+                    <li>I - Na modalidade ordinária: a) Bilhetes de loteria e similares; b) Frutas e verduras, quando
+                        vendidas em domicílio; c) Artigos de indústrias domésticas, quando vendidos em domicílio; d)
+                        Sorvete; e) Pipoca; f) Artesanato.</li>
+                    <li>II - Na modalidade especial de Comércio ambulante: a) Jornais, revistas e produtos correlatos;
+                        b) Cachorro-quente; c) Pipocas; d) Churros; e) Açúcar centrifugado; f) Flores; g) Artesanato.
+                    </li>
+                    <li>III - Na modalidade especial de prestação de serviços: a) Engraxate; b) Fotógrafo; c) Chaveiro;
+                        d) Despachante; e) Sapateiro.</li>
+                </ul>
+                <p>Parágrafo único: Entende-se como centro do município de Jahu, o perímetro compreendido pela zona
+                    especial central, centro histórico (ZEC-CH) e pela zona especial central do perímetro histórico
+                    (ZEC-PH) conforme art. 36 § 4º incisos VII e VIII, da Lei Complementar nº 443, de 14 de novembro de
+                    2012.</p>
+
+                <div class="alerta">
+                    PROIBIDO A PERMANÊNCIA NA AVENIDA DR. QUINZINHO
+                </div>
+            </div>
+
+            <div class="rodape-verso">
+                <div class="logos">
+                    <div class="logo-sedempi" style="font-size:12px; padding:1px 5px;">SED<span class="seta"
+                            style="font-size:14px;">➔</span>EMPI</div>
+                    <div class="logo-jahu" style="font-size:10px; padding:1px 4px;">JAHU <span class="aviao"
+                            style="font-size:12px;">✈</span></div>
+                </div>
+                <div style="font-size:6px; color:#555;">Rua Treze de Maio, 347 | Centro - Jaú/SP</div>
+            </div>
+        </div>
+    </div>
+
+</body>
+
+</html>

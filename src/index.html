@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ambulante · Termo de Responsabilidade e Requerimento · Jahu</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header class="nav">
+    <img src="brasao.png" alt="Brasão de Jahu - SP" height="32px">
+    <div class="brand"><strong>Ambulante Jahu</strong><span>Termo de Responsabilidade e Requerimento</span></div>
+    <nav>
+      <a href="#termo">Termo</a>
+      <a href="#termo2">Termo (verso)</a>
+      <a href="#requerimento">Requerimento</a>
+      <a href="dia.html" target="_blank">Emitir DIA</a>
+    </nav>
+    <div class="actions">
+      <button type="button" id="limpar" class="ghost">Limpar</button>
+      <button type="button" id="imprimir">Imprimir</button>
+    </div>
+  </header>
+
+  <form id="f" autocomplete="off" onsubmit="return false">
+    <main id="docs">
+
+      <!-- TERMO · página 1 -->
+      <section class="page" id="termo">
+        <div data-head></div>
+        <h1>TERMO DE RESPONSABILIDADE</h1>
+        <table class="grid" data-grid="titular"></table>
+
+        <p class="txt">Vem mui respeitosamente, declarar que me responsabilizo e estou ciente das instruções e normas
+          estabelecidas pela lei municipal 5.206/2018 e o decreto municipal 7.565/2019, sujeitando-me ao estrito
+          cumprimento das normas estipuladas pelo Decreto e Lei, bem como abaixo especificadas:</p>
+
+        <h2>1. Exercerei minha atividade de maneira:</h2>
+        <label class="opt"><input type="radio" name="modo" value="itinerante"><span><b>ITINERANTE:</b> Quando o
+            ambulante e seus auxiliares desenvolverem suas atividades, carregando suas mercadorias e equipamentos junto
+            ao corpo;</span></label>
+        <label class="opt"><input type="radio" name="modo" value="movel"><span><b>MÓVEL:</b> Quando o ambulante e seus
+            auxiliares, estacionados em locais autorizados de vias e logradouros públicos, desenvolverem suas atividades
+            utilizando-se de suportes ou de equipamentos de apoio desmontáveis ou removíveis ou de veículos, automotivos
+            ou não;</span></label>
+        <label class="opt"><input type="radio" name="modo" value="fixo"><span><b>FIXO:</b> Quando o ambulante e seus
+            auxiliares desenvolverem suas atividades em equipamentos não removíveis, instalados nas vias e nos
+            logradouros públicos, em locais autorizados pelo Executivo Municipal. Somente mediante processo
+            licitatório.</span></label>
+
+        <h2>2. Pelo prazo de validade de:</h2>
+        <label class="opt"><input type="radio" name="prazo" value="diario"><span>DIÁRIO;</span></label>
+        <label class="opt"><input type="radio" name="prazo" value="eventual"><span>EVENTUAL (prazo máximo de 90 dias –
+            para eventos – apenas 01 por ano);</span></label>
+        <label class="opt"><input type="radio" name="prazo" value="anual"><span>ANUAL (12 meses);</span></label>
+        <label class="opt"><input type="radio" name="prazo" value="concessao"><span>CONCESSÃO (prazo estabelecido no
+            contrato).</span></label>
+
+        <h2>3. Dados Auxiliar:</h2>
+        <table class="grid" data-grid="aux"></table>
+      </section>
+
+      <!-- TERMO · página 2 -->
+      <section class="page" id="termo2">
+        <div data-head></div>
+        <ol start="4" class="clauses">
+          <li><b>OBEDECER AS NORMAS DO CÓDIGO DE TRANSITO BRASILEIRO.</b> Não estacionar sem a prévia autorização por
+            escrito do setor competente nos respectivos locais: praças, área central, áreas verdes, canteiros de
+            avenida, semáforos, ponto de ônibus, taxi, moto-taxi e rotatórias. Fica PROIBIDO impedir ou dificultar o
+            trânsito nos logradouros públicos.</li>
+          <li><b>OBEDECER AS NORMAS E CODIGO DA VIGILÂNCIA SANITÁRIA.</b> Compete ao ambulante a perfeita higienização
+            de seu equipamento e da área ocupada para sua atividade; sendo obrigado a dar destinação final aos resíduos
+            orgânicos e sólidos produzidos durante sua atividade.</li>
+          <li>Para a comercialização de alimentos é obrigatório o curso de capacitação e manipulação de alimentos;</li>
+          <li>Utilizar somente maionese, catchup, mostarda e molhos de origem industrializados do tipo saches.</li>
+          <li>Não fazer uso de canudos plásticos</li>
+          <li>Deverá acatar a todas as solicitações dos agentes de Fiscalização, inclusive apresentar as notas fiscais
+            dos produtos comercializados, assim que solicitados.</li>
+          <li>São documentos de porte obrigatório Certificado de Capacitação, documento com foto e DIA (Documento de
+            Identificação do Ambulante).</li>
+          <li>É proibido exercer as atividades a menos de 50 (cinquenta) metros de estabelecimentos que vendam,
+            exclusivamente, os mesmos produtos; como também, é proibido ficar a menos de 200 (duzentos) metros de
+            eventos ou atividades desenvolvidas pela Secretaria de Cultura e Turismo e das Feiras Livres da Secretaria
+            de Agricultura.</li>
+          <li>A autorização é em caráter pessoal e intransferível sendo que não poderá haver outra pessoa trabalhando em
+            seu lugar, que não seja o auxiliar inscrito no DIA.</li>
+          <li>Atender a todos os convites e convocações da Prefeitura para capacitação da categoria e outros.</li>
+          <li>Acatar as ordens emanadas pelo poder publico.</li>
+          <li>Vender exclusivamente mercadorias constantes da concessão</li>
+        </ol>
+
+        <p class="txt">As informações contidas nesse TERMO DE RESPONSABILIDADE serão dirigidas exclusivamente a
+          Secretaria de Desenvolvimento e Trabalho e demais setores que competem a administração municipal, sendo de
+          ordem confidencial. Qualquer tipo de utilização dessas informações por pessoas não autorizadas está sujeito às
+          penalidades legais.</p>
+
+        <input class="date" id="data" name="data" aria-label="Local e data">
+
+        <div class="sign2">
+          <div><span class="line"></span>Secretaria (Nome Responsável e Assinatura)</div>
+          <div><input class="signname" data-m="nome" readonly tabindex="-1" aria-label="Nome do titular"><span
+              class="line"></span>TITULAR (Nome e Assinatura)</div>
+        </div>
+      </section>
+
+      <!-- REQUERIMENTO -->
+      <section class="page" id="requerimento">
+        <div data-head></div>
+
+        <div class="reqtitle">
+          <h1>REQUERIMENTO</h1>
+          <div class="rad">
+            <label><input type="radio" name="tipo" value="novo"> NOVO AMBULANTE</label>
+            <label><input type="radio" name="tipo" value="renovacao"> RENOVAÇÃO AMBULANTE</label>
+          </div>
+        </div>
+        <P>Documento de Identificação de Ambulantes (D.I.A)</P>
+        <table class="grid" data-grid="req"></table>
+
+        <p class="small">Encaminho documentos referentes a licença de alvará de ambulante, para que sejam tomadas as
+          devidas providências (PARA NOVA INSCRIÇÃO OU RENOVAÇÃO) da minha autorização de comercialização de produtos e
+          ao meu documento de Identificação de Ambulantes (D.I.A), conforme Lei Complementar 5.206/2018.</p>
+
+        <label class="spec">Especificação Detalhada do Ramo de Atividade:
+          <textarea name="espec" rows="2"></textarea></label>
+
+        <h3>Tipo de Instalação:</h3>
+        <div class="radios">
+          <label><input type="radio" name="inst" value="veiculo" checked> VEICULO</label>
+          <label><input type="radio" name="inst" value="trailer"> TRAILER</label>
+          <label><input type="radio" name="inst" value="tenda"> TENDA</label>
+          <label><input type="radio" name="inst" value="carrinho"> CARRINHO</label>
+        </div>
+
+        <h3>Informações do Veículo</h3>
+        <table class="grid veic">
+          <tr>
+            <th>MODELO:</th>
+            <td><input name="modelo"></td>
+            <th>COR:</th>
+            <td><input name="cor"></td>
+            <th>PLACA:</th>
+            <td><input name="placa" maxlength="8"></td>
+          </tr>
+        </table>
+
+        <h3>Dias de Trabalho:</h3>
+        <div class="dias">
+          <label><input type="checkbox" name="dias"> 2ª-FEIRA</label>
+          <label><input type="checkbox" name="dias"> 3ª-FEIRA</label>
+          <label><input type="checkbox" name="dias"> 4ª-FEIRA</label>
+          <label><input type="checkbox" name="dias"> 5ª-FEIRA</label>
+          <label><input type="checkbox" name="dias"> 6ª-FEIRA</label>
+          <label><input type="checkbox" name="dias"> SABADO</label>
+          <label><input type="checkbox" name="dias"> DOMINGO</label>
+          <label><input type="checkbox" name="dias"> FERIADOS</label>
+        </div>
+
+        <h3 class="hora">Horario de Trabalho:
+          <input type="time" name="h1" aria-label="Início"> <i>às</i> <input type="time" name="h2" aria-label="Fim">
+        </h3>
+
+        <p class="decl">Nestes termos, peço deferimento: Declaro, sob as penas da Lei, que conheço e atendo os
+          requisitos legais exigidos pelo Estado e pela Prefeitura do Município para emissão do Alvará de Licença de
+          Funcionamento, compreendidos os aspectos sanitários, ambientais, tributários, de segurança, uso e ocupação do
+          solo, atividades domiciliares e restrições ao uso de espaços públicos. O não atendimento a esses requisitos
+          acarretará o cancelamento do Alvará de Licença e Funcionamento Provisório.</p>
+
+        <p class="decl">Por ser verdade, firmo o presente.</p>
+        <div class="sign1"><input class="signname" data-m="nome" readonly tabindex="-1"
+            aria-label="Nome do titular"><span class="line"></span>Nome e Assinatura</div>
+      </section>
+
+    </main>
+  </form>
+
+  <script src="app.js"></script>
+</body>
+
+</html>

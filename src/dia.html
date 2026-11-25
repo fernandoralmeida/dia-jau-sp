@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DIA · Documento de Identificação de Ambulante · Jahu</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="dia.css">
+</head>
+<body>
+
+<header class="nav">
+  <img src="brasao.png" alt="Brasão de Jahu - SP" height="32px">
+  <div class="brand"><strong>DIA - Jahu</strong><span>Documento de Identificação de Ambulante</span></div>
+  <nav>
+    <!-- <a href="index.html#termo">Termo</a>
+    <a href="index.html#requerimento">Requerimento</a> -->
+    <a href="#frente" class="on">DIA · Frente</a>
+    <a href="#verso" class="on">DIA · Verso</a>
+  </nav>
+  <div class="actions">
+    <!-- <button type="button" id="carregar" class="ghost" title="Puxa os dados preenchidos no Termo e no Requerimento">Carregar do Termo</button> -->
+    <button type="button" id="limpar" class="ghost">Limpar</button>
+    <button type="button" id="imprimir">Imprimir</button>
+  </div>
+</header>
+
+<form id="f" autocomplete="off" onsubmit="return false">
+<main id="cards">
+
+  <!-- FRENTE -->
+  <section class="card front" id="frente">
+    <div class="band"><img src="img/logo-jahu-sec-h.png" alt="Secretaria de Desenvolvimento Econômico, Empreendedorismo e Inovação"></div>
+    <i class="bar l"></i><i class="bar r"></i>
+    <h1>DOCUMENTO DE IDENTIFICAÇÃO DE AMBULANTE - D.I.A.</h1>
+
+    <div class="body">
+      <div class="r" style="grid-area:1/1">Nº DA INCRIÇÃO MUNICIPAL:<input name="im"></div>
+      <div class="r" style="grid-area:2/1">CNPJ:<input name="num" data-mask="cnpj"></div>
+      <div class="r" style="grid-area:3/1">TITULAR:<input name="titular"></div>
+      <div class="r" style="grid-area:4/1">AUXILIAR:<input name="aux"></div>
+      <div class="r" style="grid-area:5/1">RAMO DE ATIVIDADE:<input name="ramo" class="sm"></div>
+      <div class="r" style="grid-area:6/1">FORMA DE ATUAÇÃO:<input name="forma"></div>
+      <div class="r" style="grid-area:7/1">VEÍCULO/MODELO:<input name="modelo"></div>
+      <div class="r two" style="grid-area:8/1">PLACA:<input name="placa" maxlength="8">COR:<input name="cor"></div>
+      <div class="r" style="grid-area:9/1">PROCESSO:<input name="proc"></div>
+
+      <div class="r" style="grid-area:1/2">EMISSÃO:<input name="emissao" data-mask="date"></div>
+      
+      <div class="r" style="grid-area:3/2">CPF:<input name="cpf" data-mask="cpf"></div>
+      <div class="r" style="grid-area:4/2">CPF:<input name="cpfa" data-mask="cpf"></div>
+
+      <fieldset class="valid" style="grid-area:5/2/7/2">
+        <legend>VALIDADE</legend>
+        <input name="v1" maxlength="2" aria-label="Dia"><span>/</span><input name="v2" maxlength="2" aria-label="Mês"><span>/</span><input name="v3" maxlength="4" aria-label="Ano" class="y">
+      </fieldset>
+      <img class="qr" src="img/f_qr.png" alt="QR Code" style="grid-area:7/2/10/2">
+
+      <p class="note">OBRIGATÓRIO PLASTIFICAR - APRESENTAR D.I.A. EM CONJUNTO DE DOCUMENTO COM FOTO</p>
+    </div>
+
+    <footer>
+      <p></p>
+      <!-- <img src="img/logo-jau-h-b.png" alt="Jahu · Cuidando do nosso povo"> -->
+      <p>Rua Treze de Maio, 347 | Centro - Jaú/SP<br>Telefone: (14) 3626-8429 | WhatsApp: (14) 3626-8430<br>sec.desecon@jau.sp.gov.br | www.jau.sp.gov.br</p>
+      <p></p>
+      <!-- <img src="img/logo-jau-h-b.png" alt="Jahu · Cuidando do nosso povo"> -->
+    </footer>
+  </section>
+
+  <!-- VERSO -->
+  <section class="card back" id="verso">
+    <header>
+      <div class="dec"><span>DECRETO Nº7565/2019</span><img src="img/v_qr.png" alt="QR Code"></div>
+      <h2>ATIVIDADES VEDADAS</h2>
+      <img class="logo" src="img/logo-sec-w.png" alt="Secretaria de Desenvolvimento Econômico, Empreendedorismo e Inovação">
+    </header>
+
+    <div class="cols">
+      <p><b>Art. 21.</b><br>NÃO SERÁ CONCEDIDA AUTORIZAÇÃO PARA O EXERCICIO DO COMÉRCIO AMBULANTE DAS SEGUINTES ATIVIDADES EM VIAS E LOGRADOUROS PUBLICOS:</p>
+      <p>I - PREPARO DE ALIMENTOS, COM EXECEÇÃO DA MANIPULAÇÃO DE PIPOCA, CENTRIFUGAÇÃO DE AÇUCAR, CHURROS, CHURRASQUINHO, CACHORRO QUENTE OU REFEIÇÃO RÁPIDA FORNECIDA PARA CONSUMO IMEDIATO, ELABORADA COM CARNES, MASSAS OU SEUS DERIVADOS;</p>
+      <p>II - PREPARO DE BEBIDAS OU XAROPES, ESSENCIAS E OUTROS PRODUTOS CORANTES OU AROMÁTICOS, PARA OBTENÇÃO DE REFRIGERANTES, SALVO QUANDO PERMITIDOS PELOS ORGÃOS DE FISCALIZAÇÃO SANITÁRIA;</p>
+      <p>III - VENDA DE:</p>
+      <p>a) REFRESCOS OU REFRIGERANTES SERVIDOS DE FORMA FRACIONADA.<br>
+         b) BEBIDAS ALCOOLICAS SERVIDAS DE FORMA FRACIONADA;<br>
+         c) CIGARROS;<br>d) MEDICAMENTOS<br>e) OCULOS DE GRAU<br>f) INSTRUMENTOS DE PRECISÃO;<br>g) PRODUTOS INFLAMAVEIS<br>h) FACAS E CANIVETES;<br>
+         i) REPLICAS DE ARMA DE FOGO EM TAMANHO NATURAL;<br>j) TELEFONES CELULARES;<br>
+         k) VALE TRANSPORTES E PASSAGENS DE TRANSPORTE COLETIVO;<br>l) ARTIGOS PIROTÉCNICOS;<br>m) CARTÕES TELEFONICOS<br>
+         n) PRODUTOS DE FABRICAÇÃO ESTRANGEIRA INTRODUZIDOS IRREGULARMENTE NO PAÍS.<br>
+         o) PRODUTOS COM MARCA DE TERCEIROS NÃO LICENCIADOS.</p>
+      <p>§1º As exceções previstas no inciso I deste artigo devem ser desenvolvidas em equipamento aprovado pelo orgão competente, conforme estipulação em regulamento do poder executivo.</p>
+      <p>§2º As exceções previstas no inciso III deste artigo não se aplicam aos artesões, desde que estes sejam autorizados pela secretaria de cultura e turismo.</p>
+      <p><b>Art. 22.</b> No centro do Município de Jahu são permitidas apenas as seguintes atividades de comércio ambulante ou prestação de serviços ambulantes.</p>
+      <p><b>I. Na modalidade ordinaria:</b><br>a) Bilhetes de loteria e similares<br>b) Frutas e verduras, quando vendidas em domicilio<br>c) Artigos de industrias domésticas, quando vendidos em domicílio;<br>d) Sorvete<br>e) Pipoca<br>f) Artesanato</p>
+      <p><b>II. Na modalidade especial de Comércio ambulante:</b><br>a) Jornais, revistas e produtos correlatos<br>b) Cachorro-quente<br>c) Pipocas<br>d) Churros<br>e) Açucar centrifugado<br>f) Flores; e<br>g) Artesanato</p>
+      <p><b>III. Na modalidade especial de prestação de serviços:</b><br>a) Engraxate<br>b) Fotografo<br>c) Chaveiro<br>d) Despachante<br>e) Sapateiro</p>
+      <p>Parágrafo único: entende-se como centro do município de Jahu, o perímetro compreendido pela zona especial central, centro histórico (ZECCH) e pela zona especial central do perímetro histórico, e (ZEC-PH) conforme art. 36 § 4º incisos VII e VIII, da lei complementar nº 443, 14 de novembro de 2012.</p>
+    </div>
+
+    <p class="proib">PROIBIDO A PERMANÊNCIA NA AVENIDA DR. QUINZINHO</p>
+  </section>
+
+</main>
+</form>
+
+<script src="dia.js"></script>
+</body>
+</html>
