@@ -17,7 +17,7 @@
       <a href="#termo">Termo</a>
       <a href="#termo2">Termo (verso)</a>
       <a href="#requerimento">Requerimento</a>
-      <a href="dia.html" target="_blank">Emitir DIA</a>
+      <a href="dia.html">Emitir DIA</a>
     </nav>
     <div class="actions">
       <button type="button" id="limpar" class="ghost">Limpar</button>
@@ -100,9 +100,9 @@
         <input class="date" id="data" name="data" aria-label="Local e data">
 
         <div class="sign2">
-          <div><span class="line"></span>Secretaria (Nome Responsável e Assinatura)</div>
-          <div><input class="signname" data-m="nome" readonly tabindex="-1" aria-label="Nome do titular"><span
-              class="line"></span>TITULAR (Nome e Assinatura)</div>
+          <div><span class="line"></span><div class="sign2T"><span>Secretaria:</span><input class="sigT" aria-label="Responsável Secretaria"></div></div>
+          <div><span
+              class="line"></span><div class="sign2T"><span>Titular:</span><input class="signname t-start" data-m="nome" readonly tabindex="-1" aria-label="Nome do titular"></div></div>
         </div>
       </section>
 
@@ -170,8 +170,7 @@
           acarretará o cancelamento do Alvará de Licença e Funcionamento Provisório.</p>
 
         <p class="decl">Por ser verdade, firmo o presente.</p>
-        <div class="sign1"><input class="signname" data-m="nome" readonly tabindex="-1"
-            aria-label="Nome do titular"><span class="line"></span>Nome e Assinatura</div>
+        <div class="sign1"><span class="line"></span><input class="signname" data-m="nome" readonly tabindex="-1" aria-label="Nome do titular"></div>
       </section>
 
     </main>

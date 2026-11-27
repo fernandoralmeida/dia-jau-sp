@@ -55,6 +55,8 @@ input,textarea{font:inherit;color:inherit}
 .opt{display:flex;gap:3mm;align-items:flex-start;margin:0 0 1.8mm 2mm;font-size:8pt}
 input[type=radio],input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;width:3.4mm;height:3.4mm;margin:.3mm 0 0;border:1px solid #444;background:#fff;display:inline-grid;place-content:center;vertical-align:middle;cursor:pointer}
 input[type=radio]:checked::after,input[type=checkbox]:checked::after{content:"âœ“";font-size:9px;line-height:1;font-weight:700}
+input.sigT{width:100%;border:0;background:transparent;font-size:8pt;text-transform:uppercase;outline:none;padding:0}
+input.sigT:focus{background: #fff8c5}
 .rad input[type=radio],.radios input[type=radio]{border-radius:50%}
 .rad input[type=radio]:checked::after,.radios input[type=radio]:checked::after{content:"";width:1.8mm;height:1.8mm;border-radius:50%;background:#000}
 
@@ -95,3 +97,7 @@ input[type=radio]:checked::after,input[type=checkbox]:checked::after{content:"âœ
   input[type=time]::-webkit-calendar-picker-indicator{display:none}
 }
 @media (max-width:900px){.nav nav{display:none}.nav{justify-content:space-between}}
+
+/** ----- Outros ----- **/
+.sign2T{display:flex;flex-direction:row;align-items:center;gap:1mm}
+.signname.t-start{text-align:left}
