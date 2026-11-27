@@ -11,7 +11,7 @@
   const FORMA = { itinerante: 'ITINERANTE', movel: 'MÓVEL', fixo: 'FIXO' };
 
   /* campos do Termo/Requerimento (salvos pelo app.js em localStorage) -> campos do DIA */
-  const MAP = { im: 't_im', titular: 't_nome', cpf: 't_cpf', aux: 'a_nome', cpfa: 'a_cpf', ramo: 't_ramo', modelo: 'modelo', placa: 'placa', cor: 'cor', num: 'dia' };
+  const MAP = { im: 't_im', titular: 't_nome', cpf: 't_cpf', aux: 'a_nome', cpfa: 'a_cpf', ramo: 't_ramo', modelo: 'modelo', placa: 'placa', cor: 'cor', num: 'dia',cnpj: 't_cnpj' };
 
   const hoje = () => new Date().toLocaleDateString('pt-BR');
 
